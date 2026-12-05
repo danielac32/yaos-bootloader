@@ -106,5 +106,30 @@ Synchronization primitives such as semaphore, spinlock, etc.
 ### Device driver
 
 
+## Port ESP32-P4 (YaOS bootloader on Waveshare ESP32-P4)
+
+This repository (`/home/daniel/yaos-p4`) holds the port of **YaOS** to a
+**Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5** for this project. Here YaOS is not just
+a kernel: it is used as a **bootloader with a graphical interface** on bare-metal
+ESP32-P4 (RV32 dual HP core + LP core), with the stack in **HP_L2MEM** and data in
+**PSRAM**.
+
+What this port has (verified on the board):
+
+- **Bootloader with graphical UI** (`tasks/bootui/bootui.c`): scrollable firmware
+  list (`/boot/*.bin`, `xinu.bin` default), **partition manager with custom sizes**
+  (create/delete/merge, gap-aware resize), persistence of the table (`YPT1`, FAT +
+  flash backup), boot of the active slot.
+- **Full use of the 16 MB flash**: slots A/B/C at `0x100000`/`0x500000`/`0x900000`,
+  `FLASH_ORIGIN=0x40005000 LENGTH=31M`; Xinu at `0x40100000`.
+- **Preservation**: `esp_hosted`/SDIO with the C6, SSH/SFTP/wolfSSH, serial console,
+  splash/LCD/touch; `/wifi.txt` (`ssid;pass`); `flash file` / `flash boot` as
+  separate commands.
+
+Web integration: the `httpd` of the sibling port (Xinu, `/home/daniel/xinu-p4-smp`,
+living index in `docs/port-esp32p4/00-indice.md`, technical manual in
+`docs/manual/`) serves and uploads files to the SD; the YaOS bootloader flashes
+and jumps to the chosen slot.
+
 ## License
 [![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2Fonkwon%2Fyaos.svg?type=large)](https://app.fossa.io/projects/git%2Bgithub.com%2Fonkwon%2Fyaos?ref=badge_large)
