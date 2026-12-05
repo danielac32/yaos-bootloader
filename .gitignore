@@ -1,0 +1,6 @@
+*.o
+.config
+tags
+build
+cscope*
+include/asm
